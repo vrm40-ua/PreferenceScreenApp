@@ -1,0 +1,70 @@
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Opción 1: Formato Básico -->
+    <PreferenceScreen
+        app:key="basic_format_screen"
+        app:title="Formato Básico"
+        app:summary="Opciones de tamaño, color y estilo"
+        android:fragment="">
+
+        <ListPreference
+            app:key="text_size"
+            app:title="Tamaño"
+            app:summary="Selecciona el tamaño de la fuente"
+            app:entries="@array/size_entries"
+            app:entryValues="@array/size_values"
+            app:defaultValue="24"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            app:key="text_color"
+            app:title="Color de Texto"
+            app:entries="@array/color_entries"
+            app:entryValues="@array/color_values"
+            app:defaultValue="#000000"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            app:key="bg_color"
+            app:title="Color de Fondo"
+            app:entries="@array/color_entries"
+            app:entryValues="@array/color_values"
+            app:defaultValue="#FFFFFF"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            app:key="bold_format"
+            app:title="Negrita (Bold)"
+            app:defaultValue="false" />
+
+        <CheckBoxPreference
+            app:key="italic_format"
+            app:title="Cursiva (Italic)"
+            app:defaultValue="false" />
+
+    </PreferenceScreen>
+
+    <!-- Opción 2: Formato Avanzado -->
+    <PreferenceScreen
+        app:key="advanced_format_screen"
+        app:title="Formato Avanzado"
+        app:summary="Opciones de transparencia y rotación"
+        android:fragment="">
+
+        <SeekBarPreference
+            app:key="alpha"
+            app:title="Transparencia (Alpha)"
+            app:defaultValue="100"
+            app:showSeekBarValue="true" />
+
+        <SeekBarPreference
+            app:key="rotation"
+            app:title="Rotación"
+            app:defaultValue="0"
+            app:showSeekBarValue="true" />
+
+    </PreferenceScreen>
+
+</PreferenceScreen>
+    
